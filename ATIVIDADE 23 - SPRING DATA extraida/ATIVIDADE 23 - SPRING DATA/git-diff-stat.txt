@@ -1,0 +1,21 @@
+ pom.xml                                            |  79 ++++++-------
+ src/main/java/br/com/ifba/Application.java         |  33 ++++++
+ .../br/com/ifba/infrastructure/dao/GenericDao.java | 125 ---------------------
+ .../com/ifba/infrastructure/dao/GenericIDao.java   |  53 ---------
+ .../infrastructure/entity/PersistenceEntity.java   |   6 +-
+ .../exception/PersistenciaException.java           |  24 ----
+ .../br/com/ifba/infrastructure/util/JPAUtil.java   |  56 ---------
+ .../java/br/com/ifba/login/view/TelaLogin.java     |  34 +++---
+ .../java/br/com/ifba/usuario/dao/UsuarioDao.java   |  65 -----------
+ .../java/br/com/ifba/usuario/dao/UsuarioIDao.java  |  37 ------
+ .../exception/LoginJaCadastradoException.java      |  13 +++
+ .../exception/UsuarioNaoEncontradoException.java   |   6 +-
+ .../ifba/usuario/repository/UsuarioRepository.java |  40 +++++++
+ .../com/ifba/usuario/service/UsuarioService.java   |  68 +++++++++++
+ .../com/ifba/usuario/view/TelaCadastroUsuario.java |  42 +++----
+ .../com/ifba/usuario/view/TelaEditarUsuario.java   |  25 ++---
+ .../com/ifba/usuario/view/TelaListarUsuarios.java  |  33 +++---
+ src/main/resources/application.properties          |  16 +++
+ .../repository/UsuarioRepositoryQueryTest.java     |  65 +++++++++++
+ .../ifba/usuario/service/UsuarioServiceTest.java   | 101 +++++++++++++++++
+ 20 files changed, 448 insertions(+), 473 deletions(-)

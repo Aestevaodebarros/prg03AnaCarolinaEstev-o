@@ -1,0 +1,18 @@
+# Build do Maven - gerado a cada compilacao (Atividade 14 - Observacoes da entrega)
+target/
+
+# Credenciais reais do banco - NUNCA versionar.
+# Use src/main/resources/META-INF/persistence.xml.exemplo como modelo:
+# copie para persistence.xml (mesma pasta) e preencha com seus dados locais.
+src/main/resources/META-INF/persistence.xml
+
+# IDE / SO
+*.class
+.idea/
+*.iml
+.vscode/
+nbproject/private/
+.DS_Store
+
+# Atividade 24: logs gerados em execucao
+logs/

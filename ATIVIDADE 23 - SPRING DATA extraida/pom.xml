@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Atividade 23 - Task 01: o starter nao tem versao propria; quem
+         dita as versoes (Spring Data, Hibernate, driver MySQL, JUnit) e o
+         parent do Spring Boot. Escolhido 2.7.x e nao 3.x porque o projeto
+         e Java 11 e usa javax.persistence: o Boot 3 exige Java 17 e
+         jakarta.persistence, o que obrigaria a reescrever todos os imports
+         das entidades. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.18</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Ajuste o artifactId para prg03[seu_nome], ex.: prg03jonatasfbastos -->
+    <groupId>br.com.ifba</groupId>
+    <artifactId>prg03aluno</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <java.version>11</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Atividade 23 - Task 01: Spring Data JPA. Traz Hibernate, o
+             pool de conexoes e o JpaRepository; substitui o hibernate-core
+             declarado a mao nas atividades 14-19. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- Driver JDBC do banco (versao gerenciada pelo parent). -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Testes: JUnit 5 (Atividade 10) + @DataJpaTest (Atividade 23).
+             Substitui o junit-jupiter declarado a mao: o parent escolhe
+             uma versao do JUnit compativel com o resto do Spring. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Banco em memoria SO para o @DataJpaTest da consulta @Query
+             (Task 05): o teste nao depende de um MySQL rodando. -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>prg03aluno</finalName>
+        <plugins>
+            <!-- Jar executavel com a classe principal do Spring Boot
+                 (substitui o maven-jar-plugin que apontava para TelaLogin). -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

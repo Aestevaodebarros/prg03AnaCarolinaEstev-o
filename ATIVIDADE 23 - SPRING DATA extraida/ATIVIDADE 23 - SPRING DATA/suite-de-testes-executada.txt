@@ -1,0 +1,53 @@
+Suite executada com um runner reflexivo proprio (MiniRunner) contra STUBS do JUnit/Spring/JPA,
+porque o Maven Central nao e acessivel neste ambiente. NAO e saida do 'mvn test'.
+UsuarioRepositoryQueryTest (@DataJpaTest) so foi COMPILADO, nao executado.
+
+
+=== br.com.ifba.academico.entity.CursoTest (4 testes) ===
+  [OK]   cursoRecemCriadoNaoTemDisciplinas
+  [OK]   adicionarDisciplinaFazAListaCrescer
+  [OK]   getDisciplinasDevolveOObjetoRelacionado
+  [OK]   listaDevolvidaPeloGetterNaoPodeSerAlteradaPorFora
+
+=== br.com.ifba.usuario.entity.AlunoTurmasTest (4 testes) ===
+  [OK]   listaDevolvidaPeloGetterNaoPodeSerAlteradaPorFora
+  [OK]   alunoRecemCriadoNaoTemTurmas
+  [OK]   adicionarTurmaFazAListaCrescer
+  [OK]   getTurmasDevolveATurmaRelacionada
+
+=== br.com.ifba.usuario.entity.PolimorfismoAutenticacaoTest (6 testes) ===
+  [OK]   processarFuncionaParaQualquerAutenticavelSemSaberQualClasseE
+  [OK]   usuarioComumAutenticaPeloProprioCanal
+  [OK]   administradorAutenticaDeFormaDiferente
+  [OK]   usuarioComumComCredenciaisErradasNaoAutentica
+  [OK]   administradorComCredenciaisErradasNaoAutentica
+  [OK]   alunoUsaAutenticarHerdadoDeUsuarioAtravesDoTipoGeral
+
+=== br.com.ifba.usuario.entity.UsuarioHerancaTest (7 testes) ===
+  [OK]   alunoEProfessorDevolvemPerfisDiferentesParaOMesmoMetodo
+  [OK]   alunoUsaSaudacaoHerdadaDeUsuarioSemAlteracao
+  [OK]   professorUsaSaudacaoHerdadaDeUsuarioSemAlteracao
+  [OK]   alunoESaudacaoDoUsuarioGenericoTemOMesmoFormato
+  [OK]   alunoSobrescreveDescreverPerfilComMatriculaECurso
+  [OK]   professorSobrescreveDescreverPerfilComSiape
+  [OK]   professorComTurmaReflenteAQuantidadeNoPerfilSobrescrito
+
+=== br.com.ifba.usuario.entity.UsuarioStatusEnderecoTest (5 testes) ===
+  [OK]   usuarioRecemCriadoNasceComStatusAtivo
+  [OK]   usuarioSemEnderecoDevolveNuloNoGetter
+  [OK]   getEnderecoDevolveOObjetoDefinidoPeloSetter
+  [OK]   usuarioInativoNaoConsegueAutenticar
+  [OK]   usuarioAtivoComCredenciaisCorretasAutentica
+
+=== br.com.ifba.usuario.service.UsuarioServiceTest (5 testes) ===
+  [OK]   cadastrarSalvaQuandoOLoginEstaLivre
+  [OK]   cadastrarLancaExcecaoQuandoOLoginJaExiste
+  [OK]   cadastrarComLoginRepetidoNaoChegaASalvar
+  [OK]   loginJaCadastradoPerguntaSoExistsByLoginENaoCarregaOUsuario
+  [OK]   buscarPorLoginOuFalharLancaExcecaoQuandoNaoExiste
+
+==========================================
+Total de testes: 31
+Falhas: 0
+Sucesso: 31
+==========================================

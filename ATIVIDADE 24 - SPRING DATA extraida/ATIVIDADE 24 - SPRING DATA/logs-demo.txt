@@ -1,0 +1,19 @@
+Demonstracao dos logs em quatro niveis (UsuarioService + ValidadorUsuario) com um repositorio falso.
+Formato/cores sao de um provedor SLF4J de teste do Maven, NAO do logback do app (que usa 'HH:mm:ss NIVEL Classe : msg' - ver application.properties).
+
+DEBUG br.com.ifba.usuario.validar.ValidadorUsuario - senha forte: true
+INFO br.com.ifba.usuario.service.UsuarioService - Salvando usuario: ana
+DEBUG br.com.ifba.usuario.service.UsuarioService - login ana ja cadastrado? false
+INFO br.com.ifba.usuario.service.UsuarioService - Usuario cadastrado: ana
+INFO br.com.ifba.usuario.service.UsuarioService - Salvando usuario: ana
+DEBUG br.com.ifba.usuario.service.UsuarioService - login ana ja cadastrado? true
+WARNING br.com.ifba.usuario.service.UsuarioService - login ja cadastrado: ana
+WARNING br.com.ifba.usuario.service.UsuarioService - login inexistente: jos
+INFO br.com.ifba.usuario.service.UsuarioService - Salvando usuario: bia
+DEBUG br.com.ifba.usuario.service.UsuarioService - login bia ja cadastrado? false
+ERROR br.com.ifba.usuario.service.UsuarioService - falha ao salvar usuario: bia
+java.lang.IllegalStateException: conexao perdida
+    at LogDemo.lambda$main$0 (LogDemo.java:17)
+    at jdk.proxy1.$Proxy0.save (Unknown Source)
+    at br.com.ifba.usuario.service.UsuarioService.cadastrar (UsuarioService.java:50)
+    at LogDemo.main (LogDemo.java:28)

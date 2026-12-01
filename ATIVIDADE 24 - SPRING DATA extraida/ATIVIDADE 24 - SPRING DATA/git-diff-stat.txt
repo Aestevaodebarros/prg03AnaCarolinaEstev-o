@@ -1,0 +1,8 @@
+ .gitignore                                         |   3 +
+ pom.xml                                            |  12 ++
+ .../infrastructure/entity/PersistenceEntity.java   |  12 +-
+ .../java/br/com/ifba/usuario/entity/Usuario.java   | 166 +++++----------------
+ .../com/ifba/usuario/service/UsuarioService.java   |  72 ++++++---
+ .../com/ifba/usuario/validar/ValidadorUsuario.java |   8 +-
+ src/main/resources/application.properties          |  15 ++
+ 7 files changed, 136 insertions(+), 152 deletions(-)
